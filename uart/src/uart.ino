@@ -1,12 +1,14 @@
 #include <Arduino.h>
 
-#define LED 13
+#if !defined(ARDUINO_ARCH_ESP32)
+
+#define UART_LED_PIN 13
 
 char incoming_data;
 
 void setup() {
     Serial.begin(9600);
-    pinMode(LED, OUTPUT);
+    pinMode(UART_LED_PIN, OUTPUT);
 }
 
 void loop() {
@@ -14,14 +16,16 @@ void loop() {
         incoming_data = Serial.read();
         
         if (incoming_data == 'H') {
-            digitalWrite(LED, HIGH);
+            digitalWrite(UART_LED_PIN, HIGH);
         } else if (incoming_data == 'L') {
-            digitalWrite(LED, LOW);
+            digitalWrite(UART_LED_PIN, LOW);
         }
 
         Serial.print("Incoming data: ");
         Serial.print(incoming_data);
         Serial.print(" -> LED state: ");
-        Serial.println(digitalRead(LED));
+        Serial.println(digitalRead(UART_LED_PIN));
     }
 }
+
+#endif

@@ -1,0 +1,22 @@
+flowchart
+
+A[Start / Power ON Arduino] --> B[Initialize pins & sensors]
+
+B --> C{Manual Button Pressed?}
+
+C -- Yes --> M1[Turn ON Motor]
+M1 --> L1[LED ON]
+L1 --> C
+
+C -- No --> D{PIR Motion Detected?}
+
+D -- Yes --> M2[Turn ON Motor via MOSFET PWM]
+M2 --> L2[LED ON]
+L2 --> H[Read DHT11]
+H --> C
+
+D -- No --> S[Motor OFF]
+S --> L0[LED OFF]
+
+L0 --> H2[Read DHT11 periodically]
+H2 --> C
