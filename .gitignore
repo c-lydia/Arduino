@@ -1,0 +1,5 @@
+# Local files and generated output
+.~lock.*#
+.pio/
+*.hex
+*.elf
